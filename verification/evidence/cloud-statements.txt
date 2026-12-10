@@ -1,0 +1,14 @@
+InfiniteDyson.TheoremB.{u} : Prop
+@ExtendedInitial.canonical : {b : ℝ} → ExtendedInitial b → ℂ → ℂ
+FiniteDysonLaw : Configuration → ConfigurationLaw → Prop
+@RegularDysonSolution : {Ω : Type u_1} →
+  [m : MeasurableSpace Ω] →
+    Measure Ω → Filtration Time m → Particles Ω → ℝ → ℝ → ℝ → ℝ → ℝ → (ℤ → ℝ) → Particles Ω → Prop
+@BurgersEquation : {Ω : Type u_1} →
+  [m : MeasurableSpace Ω] → Measure Ω → Filtration Time m → ℝ → ℝ → Particles Ω → (Time → Ω → ℂ → ℂ) → Prop
+@HasStieltjesBrackets : {Ω : Type u_1} →
+  [m : MeasurableSpace Ω] → Measure Ω → Filtration Time m → Particles Ω → (Time → Ω → ℂ → ℂ) → Prop
+'InfiniteDyson.TheoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteDyson.TheoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteDyson.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteDyson.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]

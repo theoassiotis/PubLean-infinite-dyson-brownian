@@ -49,10 +49,55 @@ file inventory and hashes, documentation links and public content.
 Executable Lean content is compared with the historical source using lexical
 handling of strings and nested comments.
 
-A fresh clean build, Comparator invocation and independent kernel replay of
-this packaged snapshot have not been performed. The preserved historical
+At the 6 December source check, a fresh clean build, Comparator invocation and
+independent kernel replay of the packaged snapshot had not been performed. The preserved historical
 verdicts and the source checks have their respective scopes stated above.
 Reproduction commands and requirements are in
 [VERIFICATION.md](VERIFICATION.md).
 
 The completed source checks cover 2,020 Lean files. All 2,019 copied mathematical and Comparator source files preserve their executable token sequences. The additional file is the unchanged endpoint consumer in `verification/Check.lean`. The import inventory resolves every bundled mathematical import. All 14 dependency entries are supplied either by the five bundled packages or by the nine pinned public packages. The source checker validates both expanded result signatures and exactly two designated challenge placeholders.
+
+## Fresh checkout compilation · 10 December 2026
+
+The tested release source commit is `a6c9ff18702248e7ebb79a1fb76c7c43bde2cd2f`. A fresh isolated
+Linux x86-64 clone of that commit compiled the package library and all required
+bundled companion modules from source with Lean 4.35.0
+(`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) and three Lean worker threads.
+The command `lake --no-cache --no-ansi build` passed with 5040 jobs and exit 0.
+The source files and build inputs matched this source commit throughout.
+
+The documented `lake exe cache get` first failed because its default cache
+directory was read-only. Retrying with a writable cache directory encountered
+HTTP 403 responses from the cache server. Exact-revision public dependency
+build caches were then restored into the isolated checkout. Its own library
+and the five bundled companion packages had no pre-existing build outputs.
+All public dependencies were fetched at their locked revisions. The import
+path contained only this checkout and the pinned Lean toolchain.
+
+The `DysonComparator` library target also compiled both challenge and solution
+modules. Its two deliberate challenge placeholders are isolated from the
+production proof source. This was a module compilation check. The historical
+Comparator and kernel results above retain their dates and scope.
+
+`lake env lean --trust=0 verification/Check.lean` passed, consuming the complete
+Theorem A and B types through the public root import. Both exported proofs
+reported exactly `propext`, `Classical.choice` and `Quot.sound`. The lightweight
+source checker passed its inventory, executable-token contracts, dependency
+completeness, statement signatures, proof-hole placement and local links.
+The initial source check returned exit 1 for a Batteries documentation symlink
+inside `.lake`. The symlink check was restricted to the distributed payload,
+using the inventory’s existing cache and Git exclusions, and the corrected
+source check passed. No mathematical source or dependency pin changed.
+No new Comparator invocation or independent kernel replay was performed.
+The dated `binding.json` describes the earlier evidence boundary; this section
+records the subsequent compilation of the packaged layout.
+
+The release changes following this tested source commit are confined to this
+report, the new compilation evidence, the source-checker repair and the
+refreshed file inventory.
+Compilation establishes acceptance of the Lean source at its stated scope.
+The mathematical correspondence remains the subject of
+[CORRESPONDENCE.md](CORRESPONDENCE.md).
+[Build summary](verification/evidence/cloud-build.txt) ·
+[Source and dependency record](verification/evidence/cloud-build.json) ·
+[Statement and axiom output](verification/evidence/cloud-statements.txt)

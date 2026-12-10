@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "a6c9ff18702248e7ebb79a1fb76c7c43bde2cd2f",
+  "source_archive_sha256": "271db0c004d465a2385a4d7ff49b48131e6f7ef85e3f81f86fc44fbd38b10342",
+  "fresh_owned_and_bundled_compilation": true,
+  "public_dependencies": [
+    {
+      "name": "detStructures",
+      "path": "vendor/detStructures",
+      "type": "bundled source"
+    },
+    {
+      "name": "leanInterlacingDiffusions",
+      "path": "vendor/leanInterlacingDiffusions",
+      "type": "bundled source"
+    },
+    {
+      "name": "matrixBougerol",
+      "path": "vendor/matrixBougerol",
+      "type": "bundled source"
+    },
+    {
+      "name": "laguerrePilot",
+      "path": "vendor/laguerrePilot",
+      "type": "bundled source"
+    },
+    {
+      "name": "mathlib",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "type": "public git"
+    },
+    {
+      "name": "cauchyMoments",
+      "path": "vendor/cauchyMoments",
+      "type": "bundled source"
+    },
+    {
+      "name": "plausible",
+      "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "type": "public git"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "type": "public git"
+    },
+    {
+      "name": "importGraph",
+      "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "type": "public git"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "type": "public git"
+    },
+    {
+      "name": "aesop",
+      "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+      "type": "public git"
+    },
+    {
+      "name": "Qq",
+      "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "type": "public git"
+    },
+    {
+      "name": "batteries",
+      "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "type": "public git"
+    },
+    {
+      "name": "Cli",
+      "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "type": "public git"
+    }
+  ],
+  "checks": [
+    {
+      "command": "lake --no-cache --no-ansi build",
+      "exit_code": 0,
+      "jobs": 5040
+    },
+    {
+      "command": "lake --no-cache --no-ansi build DysonComparator",
+      "exit_code": 0,
+      "scope": "Compile challenge and solution modules. No Comparator invocation."
+    },
+    {
+      "command": "lake env lean --trust=0 verification/Check.lean",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B verification/check.py --axiom-log verification/evidence/cloud-statements.txt",
+      "exit_code": 0
+    }
+  ],
+  "cache": "The default cache directory was read-only. A writable task-local directory was used, but the cache server returned HTTP 403. Exact-revision public dependency build caches were restored locally. Owned and bundled source had no pre-existing build outputs.",
+  "new_comparator_or_kernel_replay": false,
+  "changes_to_mathematical_code_or_build_inputs": [],
+  "verification_script_repair": "The source checker initially returned exit 1 for a legitimate Batteries documentation symlink under .lake. Its symlink scan now uses the same cache and Git exclusions as its payload inventory. The corrected checker passed."
+}

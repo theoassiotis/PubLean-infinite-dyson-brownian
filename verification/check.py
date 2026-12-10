@@ -53,7 +53,8 @@ def validate():
     files = payload()
     assert set(files) == set(expected) | {'verification/files.sha256'}, sorted(set(files) ^ (set(expected) | {'verification/files.sha256'}))
     assert not (ROOT / '.github').exists(), 'Unexpected automation directory'
-    assert not any(p.is_symlink() for p in ROOT.rglob('*')), 'Unexpected symbolic link'
+    assert not any(p.is_symlink() for p in ROOT.rglob('*')
+                   if not any(part in EXCLUDED for part in p.relative_to(ROOT).parts)), 'Unexpected symbolic link'
     lean_sources = load('verification/lean-sources.json')
     assert set(lean_sources) == {name for name in files if name.endswith('.lean')}
     holes = []

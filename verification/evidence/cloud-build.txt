@@ -1,0 +1,12 @@
+Clean build on 10 December 2026
+Source commit a6c9ff18702248e7ebb79a1fb76c7c43bde2cd2f
+Lean 4.35.0, eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Linux x86_64; LEAN_NUM_THREADS=3
+lake --no-cache --no-ansi build
+Build completed successfully (5040 jobs).
+Exit status 0
+Compiler warning lines 195
+Full build log SHA-256 ec66ada6a29aee897c37eb5246e85bd61614ec0a5d7b74916e9ccf0074e9ac9d
+real	20m14.416s
+user	57m12.209s
+sys	9m48.883s
