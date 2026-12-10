@@ -1,0 +1,8 @@
+Lean default kernel accepts the solution
+SHA-256 a9cc3e1ab0c69aab453b42f66ef3aaade29d0781f5fe43c73c38dc1ed29ab0e2  theoremA.export.jsonl
+Lean default kernel accepts the solution
+SHA-256 1061fc0dc27edd56fb005bd6beba7f67f16682aaec92475c5930d035ecae5603  theoremB.export.jsonl
+Native kernel replay passed for InfiniteDyson.theoremA
+Native kernel replay passed for InfiniteDyson.theoremB
+Exported axioms: Classical.choice, Quot.sound, propext
+Exported axioms: Classical.choice, Quot.sound, propext

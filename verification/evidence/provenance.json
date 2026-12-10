@@ -1,0 +1,31 @@
+{
+  "historical_date": "2026-12-05",
+  "selection": "Only theorem axiom reports and kernel acceptance lines are retained. Command and filesystem prefixes, compiler diagnostics and dependency-resolution output are omitted.",
+  "extracts": [
+    {
+      "original": "comparator.log",
+      "original_sha256": "86c193c9aee400c7053a3df2785e208a08eb4c9de4a29c0bc1fde00a614132be",
+      "excerpt": "historical-comparator.txt",
+      "excerpt_sha256": "2c8a1285153d2ac838ff12abeacdc41d7b18f822402289094c4e69a428118001"
+    },
+    {
+      "original": "comparator-paranoid.log",
+      "original_sha256": "193f6667670b9c6622e2c6a44e245b4f7cd3b2363995371cd811c8d2b0b5a8de",
+      "excerpt": "historical-kernels.txt",
+      "excerpt_sha256": "76d812b3201152165185bd26815c4715f2e491c4ac20df86ad7625a04ea50347"
+    },
+    {
+      "original": "endpoint-types.log",
+      "original_sha256": "68a3330ac5fb0019a6b8cfc27d56470410873b7811cc8ead1f26fcc789a8e481",
+      "excerpt": "historical-axioms.txt",
+      "excerpt_sha256": "92710a536e3341276db51a50349442150d38b422971490bad9841d1be4cadf32"
+    },
+    {
+      "original": "statement-verification.txt",
+      "historical_date": "2026-12-03",
+      "original_sha256": "8474e7aa8c39962ea5fb0caffe9c58d24684f6f5737e7cc39afabf93b7e86b91",
+      "excerpt": "historical-proof-replay.txt",
+      "excerpt_sha256": "2673957909f1e3476bd08a6d3c7ecd583a02a68bf54a052ee55f1439605c6d7a"
+    }
+  ]
+}

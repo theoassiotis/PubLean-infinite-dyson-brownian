@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-05",
+  "mathematical_source_sha256": "15904f43c0d4c1110fca322fc655655f2c51150eb87f911ae8c134e3349c698f",
+  "covered_theorems": [
+    "DysonComparator.theoremA",
+    "DysonComparator.theoremB"
+  ],
+  "source_mapping": "All distributed mathematical Lean sources have identical executable token sequences to the corresponding historical sources. Comments and package paths were adapted. Comparator module names and JSON configuration are preserved.",
+  "configuration_sha256": "dc6c314eab2273247b8cdc0398ba002ed281a99abe3632144dd615557f217ec4",
+  "package_rebuild": "The vendored package layout has not been compiled in this snapshot."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "paper": "Theorem A",
+      "declaration": "DysonComparator.theoremA",
+      "signature": "theorem theoremA :\n    ∃ Xi : DysonFamily,\n    (∀ b : ℝ, 0 < b → ∀ v : ExtendedInitial b,\n        Determinantal v.times (Xi b v) (extendedKernel v) ∧\n        (∀ Q, Determinantal v.times Q (extendedKernel v) → SameLawOn v.times Q (Xi b v)) ∧\n        (∃ ξ : ℕ → Configuration, ∃ P : ℕ → ConfigurationLaw,\n          (∀ N, FiniteDysonLaw (ξ N) (P N)) ∧ MarginalsConverge atTop v.times P (Xi b v)) ∧\n        ∀ u : ℕ → ExtendedInitial b, ExtendedInitial.Converges u v →\n          KernelConvergesAtTimes u v ∧ MarginalsConverge atTop v.times (fun N => Xi b (u N)) (Xi b v)) ∧\n    (∀ b : ℝ, 0 < b → ∀ v : ExtendedInitial b,\n        PushLaw (Xi b (v.withScalars 0 0 (le_refl 0)))\n          (fun t => t / (1 - v.gamma2 * t))\n          (fun t x => (1 - v.gamma2 * t) * x - v.gamma1 * t) (Xi b v) v.times) ∧\n    (∀ (b : ℝ) (v : ExtendedInitial b) (u : ℕ → ExtendedInitial b)\n        (ξ : Configuration) (ξN : ℕ → Configuration) (r : ℕ → ℝ),\n        (∀ N, (ξN N).Simple ∧ (ξN N).Cutoff b ∧ squareTail (ξN N) b < ⊤ ∧\n          (u N).IsEmbedding (ξN N).mass (r N)) →\n        ExtendedInitial.Converges u v → v.rootMeasure = ξ.mass → ξ.Simple → ξ.Infinite →\n        UniformSquareSeparation ξN →\n        v.gamma2 = 0 ∧ ∃ Q : ConfigurationPathLaw, ∃ QN : ℕ → ConfigurationPathLaw,\n          ContinuousVersion (Xi b v) Q ξ ∧\n          (∀ N, ContinuousVersion (Xi b (u N)) (QN N) (ξN N)) ∧\n          WeakLimit atTop QN Q) ∧\n    (∀ (ξ : Configuration) (b : ℝ) (v : ExtendedInitial b),\n        NaturalData ξ v → SymmetricSpaced ξ ∨ SymmetricLocalCounts ξ →\n        RestartProperty Xi (Xi b v) ξ) ∧\n    (∀ (ξ : Configuration) (ε : Bool) (a : ℕ → ℝ) (q c : ℝ),\n        PowerCounting a q c → ξ.mass = symmetricRootMeasure ε a →\n        (∃ b : ℝ, ∃ v : ExtendedInitial b, NaturalData ξ v) ∧\n        ∀ (b : ℝ) (v : ExtendedInitial b), NaturalData ξ v →\n          (∀ᶠ T : ℝ in atTop, IsGreatest {n : ℕ | 1 ≤ n ∧ a n ^ 2 ≤ T * (n : ℝ)}\n            (criticalIndex a T)) ∧\n          ∃ sine : ConfigurationLaw, ∃ scaled : ℝ → ConfigurationLaw,\n            Determinantal univ sine (sineKernel (sineDensity q)) ∧ Stationary sine ∧\n            (∀ᶠ T : ℝ in atTop, IsProbabilityMeasure (scaled T) ∧\n              PushLaw (Xi b v) (fun t => T + sigma a T ^ 2 * t)\n                (fun _ x => x / sigma a T) (scaled T) {t | 0 < T + sigma a T ^ 2 * t}) ∧\n            MarginalsConverge atTop univ scaled sine ∧\n            TendstoLocallyUniformly (fun T (p : (ℝ × ℝ) × (ℝ × ℝ)) =>\n              longTimeKernel v a T p.1.1 p.1.2 p.2.1 p.2.2 -\n                sineKernel (sineDensity q) p.1.1 p.1.2 p.2.1 p.2.2)\n              (fun _ => 0) atTop)",
+      "signature_token_sha256": "c3ff7f4d067a56f27b9d39cf7be43fc4531d286bf354a677344231909476b732",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Theorem B",
+      "declaration": "DysonComparator.theoremB",
+      "signature": "theorem theoremB :\n    ∀ {Ω : Type u} [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (F : Filtration Time m) (B : Particles Ω) (β κ ρ p : ℝ)\n      (x : ℤ → ℝ) (a : ℕ → FiniteRow) (b reciprocalLimit : ℝ),\n      1 ≤ β → 0 < κ → κ < 1 → 0 < ρ → 1 < p → BrownianFamily P F B →\n      RegularGaps κ ρ p (realGaps x) → RegularApproximation κ ρ p a x →\n      AdmissibleLabelCutoff b a x →\n      Tendsto (fun N => (a N).reciprocal b) atTop (𝓝 reciprocalLimit) →\n      let γ := reciprocalLimit - limUnder atTop (labelReciprocal b x)\n      (∀ b', AdmissibleLabelCutoff b' a x → HasReciprocalDiscrepancy b' a x γ) ∧\n      (∃ XN : ℕ → Particles Ω, ∀ N,\n        FiniteDysonSolution P F B β (a N).labels (a N).positions (XN N) ∧ StrongFor P B (XN N)) ∧\n      ∃ X : Particles Ω, ∃ U : Time → Ω → ℂ → ℂ,\n        RegularDysonSolution P F B β κ ρ p γ x X ∧ StrongFor P B X ∧\n        (∀ Y : Particles Ω, RegularDysonSolution P F B β κ ρ p γ x Y →\n          ∀ᵐ ω ∂P, ∀ i t, Y i t ω = X i t ω) ∧\n        (∀ XN : ℕ → Particles Ω, (∀ N,\n          FiniteDysonSolution P F B β (a N).labels (a N).positions (XN N)) →\n          CoupledLimit P a XN X γ) ∧\n        BurgersEquation P F β γ X U",
+      "signature_token_sha256": "4225045b5fa0e724a0a3fd12cf2967b9b1e21340543aae770fdd9fb30dc97ed0",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    }
+  ],
+  "meaning_carrying_sources": {
+    "InfiniteDyson/Parameters.lean": {
+      "executable_token_sha256": "72e641f53037f93b8bb989149f00ea9473ba9a04325f9996c41bf7a24eda4ddf"
+    },
+    "InfiniteDyson/Particles.lean": {
+      "executable_token_sha256": "dadab3438539812f9696688f522d7db9caf61566c3ca0c53a991dca6fffa4b03"
+    },
+    "InfiniteDyson/Configuration.lean": {
+      "executable_token_sha256": "3cfa86255ec092596c02a48121699190959894d33a1744630429b79dba9d8308"
+    },
+    "InfiniteDyson/Kernels.lean": {
+      "executable_token_sha256": "2f6b2407205026f66327daf3d0f552b656d7d598468f9da3a692035539b03316"
+    },
+    "InfiniteDyson/TheoremA.lean": {
+      "executable_token_sha256": "fd5b92f9cbf40f7528f39e4cf5e051f5471b3e6ac65b50ba555ce5fa073cddae"
+    },
+    "InfiniteDyson/Stieltjes.lean": {
+      "executable_token_sha256": "9e17775897cbfae2552599deb44be353292b5dc47ea9e114847909fc1687b260"
+    }
+  }
+}

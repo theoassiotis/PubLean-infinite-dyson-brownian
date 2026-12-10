@@ -1,0 +1,4 @@
+'InfiniteDyson.TheoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteDyson.TheoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteDyson.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteDyson.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
